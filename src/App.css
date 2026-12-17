@@ -1460,9 +1460,16 @@ a {
 @media (max-width: 600px) {
   .footer-top,
   .footer-bottom {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
-    gap: 18px;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .footer-top p,
+  .footer-bottom p {
+    text-align: center;
   }
 }
 
@@ -1492,22 +1499,6 @@ a {
 }
 
 @media (max-width: 600px) {
-  .navbar {
-    position: absolute;
-    align-items: flex-start;
-  }
-
-  .nav-links {
-    max-width: 80%;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 10px;
-  }
-
-  .nav-links a {
-    font-size: 9px;
-  }
-
   .hero {
     padding-left: 7%;
     padding-right: 7%;
@@ -1702,7 +1693,8 @@ a {
 
 @media (max-width: 600px) {
   .portrait-placeholder {
-    height: 400px;
+    height: 350px;
+    min-height: 350px;
   }
 }
 
@@ -1832,7 +1824,7 @@ a {
   .hero {
     grid-template-columns: 1fr 0.8fr;
     gap: 35px;
-    padding: 140px 6% 65px;
+   padding: 100px 6% 30px;
   }
 
   .hero h1 {
@@ -1890,21 +1882,35 @@ a {
   }
 }
 
-.hero-education {
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  box-sizing: border-box;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 10px;
-  padding: 13px 18px;
-  margin-top: 22px;
-  border-radius: 18px;
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: left;
+@media (max-width: 600px) {
+  .hero-education {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 10px;
+    font-size: 9px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .hero-education svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+ .hero-education span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 8.5px;
+}
 }
 
 /* TABLET */
@@ -1924,55 +1930,67 @@ a {
   }
 }
 
-/* MOBILE */
+/* MOBILE HAMBURGER NAVBAR */
 @media (max-width: 600px) {
   .navbar {
     position: fixed;
     top: 10px;
-    width: 96%;
-    padding: 10px 12px;
-    border-radius: 50px;
-    flex-direction: row;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    padding: 13px 18px;
+    border-radius: 25px;
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    z-index: 1000;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #c4a8ff;
+    cursor: pointer;
+    padding: 5px;
   }
 
   .nav-links {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 4px;
-    overflow-x: auto;
-    white-space: nowrap;
-    padding: 4px 2px;
-    font-size: 10px;
-    scrollbar-width: none;
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    border: 1px solid #a78bfa35;
+    border-radius: 20px;
+    background: #15121eee;
+    backdrop-filter: blur(20px);
   }
 
-  .nav-links::-webkit-scrollbar {
-    display: none;
+  .nav-links.mobile-open {
+    display: flex;
   }
 
   .nav-links a {
-    flex-shrink: 0;
-    gap: 4px;
-    padding: 8px 7px;
-    font-size: 9px;
-    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    font-size: 13px;
+    border-radius: 12px;
   }
+}
 
-  .nav-links a svg {
-    width: 13px;
-    height: 13px;
-  }
-
-  .nav-contact {
-    flex-shrink: 0;
-    padding: 7px 9px;
-    font-size: 10px;
+@media (min-width: 601px) {
+  .mobile-menu-toggle {
+    display: none;
   }
 }
 
@@ -2512,6 +2530,17 @@ a {
   box-shadow: 0 5px 20px #a78bfa12;
   color: #d8ccef;
   font-size: 11px;
+  transition: all 0.35s ease;
+}
+
+.hero-education:hover {
+  border-color: #a78bfa;
+  background: linear-gradient(120deg, #a78bfa30, #ffffff12);
+  box-shadow:
+    0 0 12px #a78bfa65,
+    0 0 25px #a78bfa45,
+    0 0 40px #a78bfa25;
+  transform: translateY(-3px);
 }
 
 .hero-education > svg {

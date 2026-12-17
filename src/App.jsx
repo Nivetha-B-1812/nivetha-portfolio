@@ -11,12 +11,14 @@ import {
 } from 'lucide-react'
 
 import { ArrowUpRight, CalendarDays, MapPin } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 
 import emailjs from '@emailjs/browser'
 
 function App() {
     const [activeSection, setActiveSection] = useState('home')
     const [selectedProject, setSelectedProject] = useState(null)
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   useEffect(() => {
     const sections = document.querySelectorAll('section[id]')
 
@@ -99,42 +101,51 @@ setTimeout(() => {
     <div className="background-glow"></div>
   </div>
      
+
 <nav className="navbar">
-  <a href="#home" className="logo">
+  <a href="#home" className="logo" onClick={() => setIsMobileMenuOpen(false)}>
     <span>NIVETHA BASKAR</span>
   </a>
 
-  <div className="nav-links">
-    <a href="#home" className={activeSection === 'home' ? 'active' : ''}>
-      <House size={17} strokeWidth={1.8} /> Home
+  <button
+    className="mobile-menu-toggle"
+    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+    aria-label="Toggle navigation menu"
+  >
+    {isMobileMenuOpen ? <X size={25} /> : <Menu size={25} />}
+  </button>
+
+  <div className={`nav-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+    <a href="#home" className={activeSection === 'home' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>
+      <House size={17} /> Home
     </a>
 
-    <a href="#about" className={activeSection === 'about' ? 'active' : ''}>
-      <UserRound size={17} strokeWidth={1.8} /> About
+    <a href="#about" className={activeSection === 'about' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>
+      <UserRound size={17} /> About
     </a>
 
-    <a href="#education" className={activeSection === 'education' ? 'active' : ''}>
-      <GraduationCap size={17} strokeWidth={1.8} /> Education
+    <a href="#education" className={activeSection === 'education' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>
+      <GraduationCap size={17} /> Education
     </a>
 
-    <a href="#experience" className={activeSection === 'experience' ? 'active' : ''}>
-      <BriefcaseBusiness size={17} strokeWidth={1.8} /> Experience
+    <a href="#experience" className={activeSection === 'experience' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>
+      <BriefcaseBusiness size={17} /> Experience
     </a>
 
-    <a href="#projects" className={activeSection === 'projects' ? 'active' : ''}>
-      <FolderKanban size={17} strokeWidth={1.8} /> Projects
+    <a href="#projects" className={activeSection === 'projects' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>
+      <FolderKanban size={17} /> Projects
     </a>
 
-    <a href="#certifications" className={activeSection === 'certifications' ? 'active' : ''}>
-      <Award size={17} strokeWidth={1.8} /> Certifications
+    <a href="#certifications" className={activeSection === 'certifications' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>
+      <Award size={17} /> Certifications
     </a>
 
-    <a href="#contact" className={`nav-contact ${activeSection === 'contact' ? 'active' : ''}`}>
-      <Mail size={17} strokeWidth={1.8} /> Contact
+    <a href="#contact" className={`nav-contact ${activeSection === 'contact' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>
+      <Mail size={17} /> Contact
     </a>
   </div>
-
 </nav>
+
 
 <section className="hero" id="home">
   <div className="hero-content">
@@ -167,7 +178,7 @@ setTimeout(() => {
     >
       <GraduationCap size={18} />
       <span>
-        B.Tech Information Technology | DMI College of Engineering | Chennai | 2028
+        B.Tech Information Technology . DMI College of Engineering . Chennai . 2028
       </span>
     </a>
 
@@ -1152,6 +1163,13 @@ setTimeout(() => {
 />
     <span>VS Code</span>
   </div>
+  <div className="footer-tech-item">
+  <img
+    src="https://cdn.simpleicons.org/vercel/FFFFFF"
+    alt="Vercel"
+  />
+  <span>Vercel</span>
+</div>
 </div>
   </div>
 <div className="footer-bottom">
